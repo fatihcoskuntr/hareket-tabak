@@ -1,0 +1,22 @@
+{
+  "name": "Hareket & Tabak",
+  "short_name": "Hareket&Tabak",
+  "description": "Egzersiz bilimleri ve beslenme rehberi, kalori ve makro hesaplayıcı.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F7F5",
+  "theme_color": "#0F766E",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kalori hesapla", "url": "./index.html#hesapla" },
+    { "name": "Programlar", "url": "./index.html#program" }
+  ]
+}

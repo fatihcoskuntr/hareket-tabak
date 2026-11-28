@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hareket &amp; Tabak | Egzersiz Bilimleri ve Beslenme</title>
+<meta name="description" content="Egzersiz bilimleri, antrenman programlama ve beslenme üzerine kanıta dayalı içerikler.">
+<meta name="theme-color" content="#0F766E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hareket&Tabak">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F1F7F5; --surface:#FFFFFF; --ink:#12303A; --muted:#4F6A72;
+  --brand:#0F766E; --brand-ink:#FFFFFF; --protein:#0F766E; --carb:#E9A23B; --fat:#D9604C;
+  --line:#CFE0DB; --soft:#DDEBE7;
+  --head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1D22; --surface:#15292F; --ink:#E6F1EE; --muted:#9DB5B8;
+    --brand:#3CC1B0; --brand-ink:#08201C; --protein:#3CC1B0; --carb:#F0B45A; --fat:#EE7F6B;
+    --line:#274149; --soft:#1B343B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1D22; --surface:#15292F; --ink:#E6F1EE; --muted:#9DB5B8;
+  --brand:#3CC1B0; --brand-ink:#08201C; --protein:#3CC1B0; --carb:#F0B45A; --fat:#EE7F6B;
+  --line:#274149; --soft:#1B343B; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--carb);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font:800 1.3rem var(--head);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--brand)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);font:600 1rem var(--body);padding:12px 22px;border-radius:10px;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media(max-width:760px){nav ul{display:none}}
+#installBtn{padding:8px 14px;font-size:.9rem}
+[hidden]{display:none!important}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding-top:56px}
+.hero p.lead{font-size:1.2rem;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+
+/* calculator */
+.calc{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:26px}
+.calc h2{font-size:1.4rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.field{margin-bottom:12px}
+.result{margin-top:18px;padding-top:18px;border-top:1.5px dashed var(--line)}
+.kcal{font:800 2.6rem var(--head);line-height:1}
+.kcal small{font:500 1rem var(--body);color:var(--muted)}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:14px 0 10px;background:var(--soft)}
+.bar i{display:block;transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.95rem}
+.legend b{font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.note{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+
+/* two tracks */
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.track{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:30px}
+.track.nut{background:var(--soft)}
+.track ul{padding-left:1.1em;margin:0 0 1.2em}
+.track li{margin-bottom:.4em}
+@media(max-width:760px){.tracks{grid-template-columns:1fr}}
+
+/* program */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:600 .95rem var(--body);padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.92rem}
+tr:last-child td{border-bottom:0}
+
+/* plate */
+.plate{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:24px}
+.card .swatch{height:6px;width:48px;border-radius:99px;margin-bottom:16px}
+@media(max-width:860px){.plate{grid-template-columns:1fr}}
+
+/* posts */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.post{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.post .img{height:150px;background:linear-gradient(135deg,var(--brand),var(--carb));opacity:.9}
+.post:nth-child(2) .img{background:linear-gradient(135deg,var(--carb),var(--fat))}
+.post:nth-child(3) .img{background:linear-gradient(135deg,var(--fat),var(--brand))}
+.post div.t{padding:20px}
+.post small{color:var(--muted)}
+.post:hover h3{text-decoration:underline}
+@media(max-width:860px){.posts{grid-template-columns:1fr}}
+
+/* newsletter + footer */
+.news{background:var(--ink);color:var(--bg);border-radius:24px;padding:48px 32px;text-align:center}
+.news p{margin-inline:auto;opacity:.85}
+.news .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.news input{max-width:320px;background:#fff;color:#12303A;border-color:transparent}
+footer{padding:40px 0 56px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Ana menü">
+      <a class="logo" href="#">Hareket<span>&amp;</span>Tabak</a>
+      <ul>
+        <li><a href="#hesapla">Hesaplayıcı</a></li>
+        <li><a href="#konular">Konular</a></li>
+        <li><a href="#program">Programlar</a></li>
+        <li><a href="#tabak">Tabak</a></li>
+        <li><a href="#yazilar">Yazılar</a></li>
+      </ul>
+      <button class="btn" id="installBtn" type="button" hidden>Uygulamayı yükle</button>
+      <button class="tab" id="themeBtn" type="button" aria-label="Temayı değiştir">Tema</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap" id="hesapla">
+  <div>
+    <h1>Daha iyi antrenman, daha akıllı beslenme.</h1>
+    <p class="lead">Egzersiz fizyolojisi ve beslenme biliminden, günlük hayatta uygulayabileceğiniz sade rehberler.</p>
+    <div class="cta">
+      <a class="btn" href="#program">Programları incele</a>
+      <a class="btn ghost" href="#yazilar">Son yazılar</a>
+    </div>
+  </div>
+
+  <div class="calc" aria-labelledby="calcTitle">
+    <h2 id="calcTitle">Günlük kalori ve makro hesapla</h2>
+    <div class="grid2">
+      <div class="field"><label for="cinsiyet">Cinsiyet</label>
+        <select id="cinsiyet"><option value="m">Erkek</option><option value="f">Kadın</option></select></div>
+      <div class="field"><label for="yas">Yaş</label><input id="yas" type="number" value="28" min="14" max="90"></div>
+      <div class="field"><label for="boy">Boy (cm)</label><input id="boy" type="number" value="175" min="120" max="220"></div>
+      <div class="field"><label for="kilo">Kilo (kg)</label><input id="kilo" type="number" value="75" min="35" max="200"></div>
+    </div>
+    <div class="field"><label for="aktivite">Aktivite düzeyi</label>
+      <select id="aktivite">
+        <option value="1.2">Hareketsiz (masa başı)</option>
+        <option value="1.375">Hafif aktif (haftada 1–3 antrenman)</option>
+        <option value="1.55" selected>Orta aktif (haftada 3–5 antrenman)</option>
+        <option value="1.725">Çok aktif (haftada 6–7 antrenman)</option>
+      </select></div>
+    <div class="field"><label for="hedef">Hedef</label>
+      <select id="hedef">
+        <option value="-0.15">Yağ yakımı (%15 açık)</option>
+        <option value="0" selected>Kilo koruma</option>
+        <option value="0.1">Kas kazanımı (%10 fazla)</option>
+      </select></div>
+    <div class="result" aria-live="polite">
+      <div class="kcal"><span id="kcal">0</span> <small>kcal / gün</small></div>
+      <div class="bar" aria-hidden="true"><i id="bP" style="background:var(--protein)"></i><i id="bC" style="background:var(--carb)"></i><i id="bF" style="background:var(--fat)"></i></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--protein)"></span>Protein <b id="gP">0</b> g</span>
+        <span><span class="dot" style="background:var(--carb)"></span>Karbonhidrat <b id="gC">0</b> g</span>
+        <span><span class="dot" style="background:var(--fat)"></span>Yağ <b id="gF">0</b> g</span>
+      </div>
+      <p class="note">Mifflin-St Jeor denklemiyle yapılan tahmindir; tıbbi tavsiye yerine geçmez.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="konular">
+  <h2>İki alan, tek yaklaşım</h2>
+  <div class="tracks">
+    <article class="track">
+      <h3>Egzersiz bilimleri</h3>
+      <p>Antrenmanın vücutta neyi, neden değiştirdiğini anlayın.</p>
+      <ul>
+        <li>Kuvvet antrenmanı ve hipertrofi</li>
+        <li>Dayanıklılık ve aerobik kapasite</li>
+        <li>Toparlanma, uyku ve aşırı antrenman</li>
+        <li>Sakatlıktan korunma ve mobilite</li>
+      </ul>
+      <a class="btn ghost" href="#program">Antrenman programları</a>
+    </article>
+    <article class="track nut">
+      <h3>Diyet ve beslenme</h3>
+      <p>Sürdürülebilir beslenme için sade, kanıta dayalı kurallar.</p>
+      <ul>
+        <li>Enerji dengesi ve makro besinler</li>
+        <li>Antrenman öncesi ve sonrası beslenme</li>
+        <li>Vitamin, mineral ve takviyeler</li>
+        <li>Sıvı alımı ve performans</li>
+      </ul>
+      <a class="btn ghost" href="#tabak">Tabak rehberi</a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="program">
+  <div class="sec-head">
+    <h2>Haftalık program örnekleri</h2>
+    <div class="tabs" role="tablist" aria-label="Seviye">
+      <button class="tab" role="tab" aria-selected="true" data-lvl="0">Başlangıç</button>
+      <button class="tab" role="tab" aria-selected="false" data-lvl="1">Orta</button>
+      <button class="tab" role="tab" aria-selected="false" data-lvl="2">İleri</button>
+    </div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Gün</th><th>Odak</th><th>Süre</th><th>Yoğunluk</th></tr></thead>
+      <tbody id="prog"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap" id="tabak">
+  <h2>Dengeli tabağın üç temeli</h2>
+  <div class="plate">
+    <div class="card"><div class="swatch" style="background:var(--protein)"></div><h3>Protein</h3>
+      <p>Kas onarımı ve tokluk için. Yumurta, balık, tavuk, baklagil ve yoğurt iyi kaynaklardır.</p></div>
+    <div class="card"><div class="swatch" style="background:var(--carb)"></div><h3>Karbonhidrat</h3>
+      <p>Antrenmanın ana yakıtı. Tam tahıllar, pirinç, patates ve meyveyi antrenman saatine göre ayarlayın.</p></div>
+    <div class="card"><div class="swatch" style="background:var(--fat)"></div><h3>Sağlıklı yağlar</h3>
+      <p>Hormon dengesi ve vitamin emilimi için. Zeytinyağı, fındık, ceviz ve avokado tercih edin.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="yazilar">
+  <div class="sec-head"><h2>Son yazılar</h2></div>
+  <div class="posts">
+    <a class="post" href="#"><div class="img"></div><div class="t"><small>Egzersiz · 6 dk okuma</small><h3>Haftada kaç gün antrenman yapmalı?</h3><p>Sıklık, hacim ve toparlanma arasındaki dengeyi kurmanın yolu.</p></div></a>
+    <a class="post" href="#"><div class="img"></div><div class="t"><small>Beslenme · 5 dk okuma</small><h3>Günlük protein ihtiyacı nasıl hesaplanır?</h3><p>Hedefinize göre kilo başına protein aralıkları ve gıda örnekleri.</p></div></a>
+    <a class="post" href="#"><div class="img"></div><div class="t"><small>Toparlanma · 4 dk okuma</small><h3>Uyku performansı nasıl etkiler?</h3><p>Yetersiz uykunun kuvvet, iştah ve sakatlık riskine etkisi.</p></div></a>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="news">
+    <h2>Haftalık bülten</h2>
+    <p>Yeni yazıları ve antrenman ipuçlarını e-posta kutunuza gönderelim.</p>
+    <div class="row">
+      <input type="email" id="mail" placeholder="E-posta adresiniz" aria-label="E-posta adresi">
+      <button class="btn" type="button" id="subBtn">Abone ol</button>
+    </div>
+    <p id="subMsg" role="status" style="margin-top:12px"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hareket&amp;Tabak. Tüm hakları saklıdır.</span>
+    <span>Bu sitedeki içerik bilgilendirme amaçlıdır; sağlık sorunlarında uzmana danışın.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+
+  /* Kalori ve makro hesabı */
+  function hesapla(){
+    var yas=+$('yas').value, boy=+$('boy').value, kilo=+$('kilo').value;
+    if(!yas||!boy||!kilo) return;
+    var bmr=10*kilo+6.25*boy-5*yas+($('cinsiyet').value==='m'?5:-161);
+    var kcal=Math.round(bmr*parseFloat($('aktivite').value)*(1+parseFloat($('hedef').value)));
+    var p=Math.round(kilo*1.8), f=Math.round(kcal*0.25/9);
+    var c=Math.max(0,Math.round((kcal-p*4-f*9)/4));
+    var tot=p*4+c*4+f*9;
+    $('kcal').textContent=kcal.toLocaleString('tr-TR');
+    $('gP').textContent=p; $('gC').textContent=c; $('gF').textContent=f;
+    $('bP').style.width=(p*4/tot*100)+'%';
+    $('bC').style.width=(c*4/tot*100)+'%';
+    $('bF').style.width=(f*9/tot*100)+'%';
+  }
+  ['cinsiyet','yas','boy','kilo','aktivite','hedef'].forEach(function(id){
+    $(id).addEventListener('input',hesapla);
+  });
+  hesapla();
+
+  /* Program sekmeleri */
+  var data=[
+    [["Pazartesi","Tüm vücut kuvvet","40 dk","Orta"],["Çarşamba","Tempolu yürüyüş","30 dk","Hafif"],["Cuma","Tüm vücut kuvvet","40 dk","Orta"],["Pazar","Aktif dinlenme","30 dk","Hafif"]],
+    [["Pazartesi","Üst vücut kuvvet","55 dk","Yüksek"],["Salı","Alt vücut kuvvet","55 dk","Yüksek"],["Perşembe","Kardiyo aralıkları","35 dk","Orta"],["Cumartesi","Tüm vücut","60 dk","Orta"]],
+    [["Pazartesi","İtiş (push)","70 dk","Yüksek"],["Salı","Çekiş (pull)","70 dk","Yüksek"],["Çarşamba","Bacak","75 dk","Çok yüksek"],["Cuma","Üst vücut","65 dk","Yüksek"],["Cumartesi","Dayanıklılık","50 dk","Orta"]]
+  ];
+  function goster(i){
+    $('prog').innerHTML=data[i].map(function(r){
+      return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>';
+    }).join('');
+  }
+  var tabs=document.querySelectorAll('.tab[role="tab"]');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+      t.setAttribute('aria-selected','true');
+      goster(+t.dataset.lvl);
+    });
+  });
+  goster(0);
+
+  /* Bülten (örnek; kendi servisinize bağlayın) */
+  $('subBtn').addEventListener('click',function(){
+    var v=$('mail').value.trim();
+    $('subMsg').textContent=/^\S+@\S+\.\S+$/.test(v)?'Abone oldunuz, teşekkürler.':'Geçerli bir e-posta adresi girin.';
+  });
+
+  /* Tema */
+  $('themeBtn').addEventListener('click',function(){
+    var r=document.documentElement;
+    var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    r.setAttribute('data-theme',dark?'light':'dark');
+  });
+
+  /* PWA: service worker ve yükleme düğmesi */
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('SW kaydı başarısız',e)});
+    });
+  }
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e; $('installBtn').hidden=false;
+  });
+  $('installBtn').addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;$('installBtn').hidden=true;});
+  });
+  window.addEventListener('appinstalled',function(){$('installBtn').hidden=true;});
+})();
+</script>
+</body>
+</html>
